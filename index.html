@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DronelyFans. - Legal Compliance Drone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HOME VIEW (Scrolling Website) -->
+    <div id="home-view">
+        <nav class="hero-nav fade-in-up">
+            <a href="#hero-section" class="logo">DronelyFans.</a>
+            <div class="links">
+                <a href="#catalog-section">Catalog</a>
+                <a href="#about-section">About Us</a>
+                <a href="#contact-section">Contact</a>
+            </div>
+            <a href="#catalog-section" class="buy-btn">Purchase</a>
+        </nav>
+        
+        <section id="hero-section">
+            <div class="hero-content fade-in-up delay-1">
+                <h1>DronelyFans.</h1>
+                <p class="subtitle">Faster, Lighter, More Efficient.</p>
+                
+                <div class="hero-actions">
+                    <button class="btn-solid" id="start-btn">Launch Simulation</button>
+                    <a href="#about-section" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="drone-video-container fade-in-up delay-2">
+                <!-- Using a video tag with the previously generated image as a fallback poster -->
+                <video autoplay loop muted playsinline class="drone-video" poster="drone_bg.png">
+                    <source src="drone.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="features fade-in-up delay-3">
+                <div class="feature-card">
+                    <h3>FOL Inference Engine</h3>
+                    <p>Real-time theorem proving for compliance via backward and forward chaining.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Closed-World NAF</h3>
+                    <p>Employs Negation as Failure to handle missing authorization effectively.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Dynamic Replanning</h3>
+                    <p>Autonomous graph search rerouting when entering restricted zones dynamically.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog-section" class="content-section">
+            <h2>Our Drone Catalog</h2>
+            <div class="content-grid">
+                <div class="spec-box">
+                    <h4>MDR Ultra Light (Base)</h4>
+                    <p>The standard model for lightweight urban deliveries. Features basic logic compliance and a 5kg payload capacity.</p>
+                    <button style="margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; background: #58a6ff;">Pre-order</button>
+                </div>
+                <div class="spec-box">
+                    <h4>MDR Heavy Lift (Pro)</h4>
+                    <p>Designed for industrial logistics. Includes reinforced carbon chassis and an advanced forward-chaining routing system.</p>
+                    <button style="margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; background: #58a6ff;">Pre-order</button>
+                </div>
+                <div class="spec-box">
+                    <h4>MDR Stealth (Gov)</h4>
+                    <p>Built for highly restricted zones. Features deep negation-as-failure privacy overrides for authorized government missions.</p>
+                    <button style="margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; background: #3fb950;">Gov Contract Only</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-section" class="content-section">
+            <h2>About DronelyFans</h2>
+            <div class="content-grid" style="max-width: 800px; display: block; text-align: center;">
+                <p style="color: #8b949e; font-family: sans-serif; font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    At DronelyFans, we believe that the future of airspace isn't just about hardware—it's about intelligence. Our drones are powered by a proprietary First-Order Logic inference engine that ensures 100% legal compliance in real-time. By hardcoding aviation law, privacy restrictions, and emergency authorizations directly into the drone's knowledge base, we eliminate the need for human oversight.
+                </p>
+                <p style="color: #8b949e; font-family: sans-serif; font-size: 1.1rem; line-height: 1.8;">
+                    When you launch a simulation, you aren't just watching a pathfinder algorithm. You are watching a machine actively deriving mathematical proofs of its own legality before taking a single step.
+                </p>
+            </div>
+        </section>
+
+        <section id="contact-section" class="content-section" style="border-bottom: none;">
+            <h2>Contact Sales</h2>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Work Email" required>
+                <textarea rows="5" placeholder="How can we help your logistics?" required></textarea>
+                <button type="submit">Send Inquiry</button>
+            </form>
+        </section>
+
+        <footer>
+            &copy; 2026 DronelyFans Inc. All logical deductions reserved.
+        </footer>
+    </div>
+
+    <!-- DASHBOARD SECTION (Agent Simulator) -->
+    <div id="dashboard">
+        <header>
+            <div class="title" id="return-home-btn" title="Return to Website">DronelyFans. <span>Compliance Agent</span></div>
+            <div class="header-center">
+                <div>Tick: <span id="tick-counter" style="color: #fff; font-weight: bold;">0</span></div>
+                <div>Position: <span id="drone-pos" style="color: #fff; font-weight: bold;">Z73</span></div>
+                <div>Goal: <span style="color: #3fb950; font-weight: bold;">Z03</span></div>
+            </div>
+            <div id="status-badge" class="status-badge status-BOOTSTRAP">BOOTSTRAP</div>
+        </header>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="grid-wrapper" id="grid-wrapper">
+                    <div class="grid-container" id="grid">
+                        <!-- Cells generated by JS -->
+                    </div>
+                </div>
+                <div class="explanation-panel" id="simple-explanation">
+                    <strong>Welcome!</strong> Press Play to start the simulation. The drone will mathematically prove its legality before moving.
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="log-header">
+                    <span>Reasoning Log</span>
+                    <button id="rules-btn" style="background: transparent; border: none; color: #58a6ff; cursor: pointer; font-family: sans-serif; font-weight: bold; font-size: 0.85rem; letter-spacing: 0.5px;">View KB Rules</button>
+                </div>
+                <div class="log-container" id="log-container">
+                    <!-- Log entries generated by JS -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-bar">
+            <div class="stats">
+                <div class="stat-item"><span>Queried</span><strong id="stat-queried">0</strong></div>
+                <div class="stat-item"><span>Denied</span><strong id="stat-denied">0</strong></div>
+                <div class="stat-item"><span>Reroutes</span><strong id="stat-reroutes">0</strong></div>
+                <div class="stat-item"><span>Rules Fired</span><strong id="stat-rules">0</strong></div>
+                <div class="stat-item"><span>Steps</span><strong id="stat-steps">0</strong></div>
+            </div>
+            <div class="controls">
+                <button id="btn-play">Play</button>
+                <button id="btn-pause" style="display:none;">Pause</button>
+                <button id="btn-step">Step (S)</button>
+                <button id="btn-restart">Restart (R)</button>
+                <select id="speed-select" style="background: #111; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 0.6rem; font-family: sans-serif;">
+                    <option value="0.5">Speed: 0.5x</option>
+                    <option value="1" selected>Speed: 1x</option>
+                    <option value="2">Speed: 2x</option>
+                </select>
+                <button id="export-btn" class="primary">Export Log</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rules Modal -->
+    <div id="rules-modal">
+        <button class="close-btn" id="close-rules">&times;</button>
+        <h2>Knowledge Base Rules</h2>
+        <pre id="rules-content"></pre>
+    </div>
+
+    <script src="coworker_files/engine.js"></script>
+    <script src="coworker_files/app.js"></script>
+</body>
+</html>
