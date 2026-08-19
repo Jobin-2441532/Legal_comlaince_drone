@@ -4,7 +4,293 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DronelyFans. - Legal Compliance Drone</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+/* Modern reset & fonts */
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { font-family: monospace; background: #000000; color: #e0e0e0; overflow-x: hidden; }
+        
+        /* Typography Helpers */
+        .fade-in-up { animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* HOME VIEW (Scrolling Page) */
+        #home-view { transition: opacity 0.5s ease; }
+        #home-view.hidden { display: none; }
+        
+        /* Top Navigation */
+        .hero-nav { position: fixed; top: 0; left: 0; right: 0; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif; z-index: 50; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .hero-nav .logo { font-size: 2rem; font-weight: 900; font-style: italic; font-family: 'Arial Black', Impact, sans-serif; letter-spacing: -1px; color: #fff; cursor: pointer; text-decoration: none; }
+        .hero-nav .links { display: flex; gap: 2rem; color: #8b949e; font-size: 0.9rem; }
+        .hero-nav .links a { color: #8b949e; text-decoration: none; transition: color 0.3s; }
+        .hero-nav .links a:hover { color: #fff; }
+        .hero-nav .buy-btn { background: #58a6ff; color: #000; padding: 0.6rem 1.8rem; border-radius: 20px; font-weight: bold; cursor: pointer; border: none; font-size: 0.9rem; transition: background 0.3s, box-shadow 0.3s; text-decoration: none; }
+        .hero-nav .buy-btn:hover { background: #79c0ff; box-shadow: 0 0 15px rgba(88,166,255,0.4); }
+        
+        /* Hero Section */
+        #hero-section { min-height: 100vh; position: relative; background: radial-gradient(circle at top, #0a0a0a 0%, #000000 100%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 140px; }
+        
+        .hero-content { text-align: center; font-family: sans-serif; margin-bottom: 0; z-index: 2; }
+        .hero-content h1 { font-family: 'Arial Black', Impact, sans-serif; font-style: italic; font-size: 4.5rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 0.5rem; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        .hero-content p.subtitle { font-size: 1.2rem; color: #8b949e; margin-bottom: 2rem; letter-spacing: 1px; }
+        
+        .hero-actions { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 3rem; }
+        .btn-outline { border: 1px solid #30363d; background: rgba(255,255,255,0.02); color: #c9d1d9; padding: 0.8rem 2.5rem; border-radius: 30px; cursor: pointer; transition: 0.3s; font-size: 1rem; backdrop-filter: blur(5px); text-decoration: none; display: inline-block; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: #8b949e; }
+        .btn-solid { border: 1px solid #fff; background: #fff; color: #000; padding: 0.8rem 2.5rem; border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: bold; font-size: 1rem; box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        .btn-solid:hover { background: #c9d1d9; box-shadow: 0 0 30px rgba(255,255,255,0.2); }
+        
+        .drone-video-container { position: relative; margin-top: 0; margin-bottom: 2rem; z-index: 1; height: 350px; display: flex; align-items: center; justify-content: center; }
+        .drone-video { max-width: 600px; max-height: 350px; object-fit: contain; filter: drop-shadow(0 20px 30px rgba(88,166,255,0.15)); border-radius: 12px; }
+        
+        .features { display: flex; gap: 2rem; justify-content: center; margin-top: 0; z-index: 2; position: relative; padding-bottom: 4rem; }
+        .feature-card { background: rgba(25,25,25,0.3); border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; backdrop-filter: blur(10px); text-align: left; transition: transform 0.3s; max-width: 250px; }
+        .feature-card:hover { transform: translateY(-5px); border-color: rgba(88,166,255,0.3); }
+        .feature-card h3 { font-size: 1.1rem; color: #58a6ff; margin-bottom: 0.6rem; font-family: sans-serif; }
+        .feature-card p { font-size: 0.85rem; color: #8b949e; margin: 0; line-height: 1.5; font-family: sans-serif; }
+        
+        /* Content Sections */
+        .content-section { padding: 8rem 4rem; min-height: 60vh; display: flex; flex-direction: column; align-items: center; border-bottom: 1px solid #1a1a1a; }
+        .content-section h2 { font-family: 'Arial Black', Impact, sans-serif; font-style: italic; font-size: 3rem; margin-bottom: 3rem; color: #fff; letter-spacing: -1px; }
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; max-width: 1200px; width: 100%; }
+        
+        .spec-box { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 2rem; border-radius: 16px; transition: 0.3s; }
+        .spec-box:hover { border-color: #30363d; background: #111; }
+        .spec-box h4 { color: #fff; font-family: sans-serif; font-size: 1.2rem; margin-bottom: 1rem; }
+        .spec-box p { color: #8b949e; font-family: sans-serif; font-size: 0.95rem; line-height: 1.6; }
+        
+        .contact-form { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 3rem; border-radius: 16px; width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 1.5rem; font-family: sans-serif; }
+        .contact-form input, .contact-form textarea { width: 100%; background: #000; border: 1px solid #30363d; color: #fff; padding: 1rem; border-radius: 8px; font-family: sans-serif; }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #58a6ff; }
+        .contact-form button { background: #fff; color: #000; font-weight: bold; padding: 1rem; border: none; border-radius: 30px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+        .contact-form button:hover { background: #c9d1d9; }
+        
+        footer { padding: 2rem; text-align: center; color: #8b949e; font-family: sans-serif; font-size: 0.8rem; background: #050505; }
+        
+        /* Dashboard UI */
+        #dashboard { display: none; flex-direction: column; height: 100vh; width: 100vw; position: fixed; top: 0; left: 0; z-index: 2000; background: #000000; opacity: 0; transition: opacity 0.5s ease; }
+        #dashboard.active { display: flex; opacity: 1; }
+        
+        header { padding: 1rem 2rem; border-bottom: 1px solid #1a1a1a; display: flex; justify-content: space-between; align-items: center; background: #050505; }
+        header .title { font-family: 'Arial Black', Impact, sans-serif; font-style: italic; font-weight: 900; font-size: 1.2rem; color: #fff; letter-spacing: -0.5px; cursor: pointer; transition: color 0.3s; }
+        header .title:hover { color: #58a6ff; text-shadow: 0 0 10px rgba(88,166,255,0.3); }
+        header .title span { font-family: sans-serif; font-style: normal; font-weight: 300; color: #8b949e; letter-spacing: 0; }
+        
+        .header-center { display: flex; align-items: center; gap: 2.5rem; }
+        .status-badge { padding: 0.3rem 1rem; border-radius: 12px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; font-family: sans-serif; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        .status-BOOTSTRAP { background: #30363d; color: #c9d1d9; border: 1px solid #8b949e; }
+        .status-MOVING { background: rgba(46,160,67,0.2); color: #3fb950; border: 1px solid #2ea043; }
+        .status-QUERYING { background: rgba(210,153,34,0.2); color: #d29922; border: 1px solid #d29922; }
+        .status-DENIED { background: rgba(248,81,73,0.2); color: #ff7b72; border: 1px solid #f85149; }
+        .status-REROUTING { background: rgba(163,113,247,0.2); color: #d2a8ff; border: 1px solid #a371f7; }
+        .status-ARRIVED { background: rgba(88,166,255,0.2); color: #79c0ff; border: 1px solid #58a6ff; }
+        .status-FAILED { background: rgba(248,81,73,0.2); color: #ff7b72; border: 1px solid #f85149; }
+        .status-READY { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid #fff; }
+        
+        .main-content { display: flex; flex: 1; overflow: hidden; }
+        
+        /* Left Panel - Grid & Explanation */
+        .left-panel { width: 55%; padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid #1a1a1a; background: #000000; position: relative; gap: 2rem; }
+        .grid-wrapper { position: relative; width: 100%; max-width: min(92%, 820px); margin: 0 auto; aspect-ratio: 1 / 1; }
+        .grid-container { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 4px; width: 100%; height: 100%; }
+        
+        /* Simple Explanation Panel */
+        .explanation-panel { width: 100%; max-width: 50vh; background: #0a0a0a; border: 1px solid #1a1a1a; border-left: 4px solid #58a6ff; border-radius: 8px; padding: 1.2rem; font-family: sans-serif; font-size: 0.95rem; line-height: 1.5; color: #c9d1d9; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .explanation-panel strong { color: #fff; margin-right: 0.5rem; }
+        
+        .cell { background: #0a0a0a; border: 1px solid #111; border-radius: 4px; position: relative; display: flex; justify-content: center; align-items: center; font-size: 0.75rem; color: rgba(139,148,158,0.3); transition: all 0.3s; user-select: none; overflow: hidden; }
+        .cell.type-SensitiveZone { background: rgba(138, 106, 28, 0.15); color: #d29922; border: 1px solid rgba(138, 106, 28, 0.5); } 
+        .cell.type-NoFlyZone { background: rgba(122, 34, 34, 0.15); color: #ff7b72; border: 1px solid rgba(122, 34, 34, 0.5); } 
+        .cell.type-BufferZone { background: repeating-linear-gradient(45deg, rgba(168,121,50,0.05), rgba(168,121,50,0.05) 10px, rgba(138,106,28,0.1) 10px, rgba(138,106,28,0.1) 20px); border: 1px solid rgba(138, 106, 28, 0.4); color: #d29922; } 
+        .cell.type-PrivateProperty { background: rgba(93, 59, 125, 0.15); color: #d2a8ff; border: 1px solid rgba(93, 59, 125, 0.5); } 
+        
+        .cell.authorized::after { content: '🔓'; position: absolute; top: 4px; right: 4px; font-size: 0.8rem; filter: drop-shadow(0 0 2px #2ea043); }
+        .cell.authorized { border: 1px solid #2ea043; box-shadow: inset 0 0 10px rgba(46,160,67,0.1); }
+        
+        .cell.querying { animation: pulse-yellow 1.2s infinite; }
+        .cell.denied { animation: flash-red 0.5s; position: relative; }
+        .cell.denied::before { content: '✗'; position: absolute; font-size: 2.5rem; color: #ff7b72; z-index: 10; font-family: sans-serif; font-weight: bold; text-shadow: 0 0 10px rgba(248,81,73,0.5); }
+        .cell.approved { animation: flash-green 0.5s; }
+        
+        .grid-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        
+        /* Overlays on grid */
+        .drone-marker { width: calc(100% / 8 * 0.5); height: calc(100% / 8 * 0.5); background: #58a6ff; border-radius: 50%; box-shadow: 0 0 25px #58a6ff, inset 0 0 5px #fff; position: absolute; top: 0; left: 0; z-index: 10; transition: transform 0.4s ease-in-out; pointer-events: none; }
+        .goal-marker { width: calc(100% / 8 * 0.3); height: calc(100% / 8 * 0.4); background: #3fb950; clip-path: polygon(0 0, 100% 50%, 0 100%); position: absolute; top: 0; left: 0; z-index: 4; transform-origin: center; pointer-events: none; box-shadow: 0 0 15px #3fb950; }
+        .path-dot { width: calc(100% / 8 * 0.15); height: calc(100% / 8 * 0.15); background: rgba(139, 148, 158, 0.4); border-radius: 50%; position: absolute; top: 0; left: 0; z-index: 9; pointer-events: none; }
+        
+        /* Right Panel - Log */
+        .right-panel { width: 45%; background: #000000; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .log-header { padding: 1rem 1.5rem; border-bottom: 1px solid #1a1a1a; font-weight: bold; background: #050505; display: flex; justify-content: space-between; color: #fff; }
+        .log-container { flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        
+        .log-entry { background: #0a0a0a; border-radius: 8px; padding: 1.2rem; font-size: 0.85rem; border: 1px solid #1a1a1a; border-left: 4px solid #8b949e; animation: slide-in 0.3s ease-out; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+        .log-entry.entry-denied { border-color: #1a1a1a; border-left-color: #f85149; }
+        .log-entry.entry-approved { border-color: #1a1a1a; border-left-color: #2ea043; }
+        .log-entry.entry-bootstrap { border-color: #1a1a1a; border-left-color: #a371f7; }
+        .log-entry.entry-query { border-color: #1a1a1a; border-left-color: #d29922; }
+        .log-entry .tick { font-weight: bold; color: #8b949e; margin-bottom: 0.6rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .log-entry .title { font-size: 0.95rem; font-weight: bold; color: #fff; margin-bottom: 0.6rem; }
+        .log-entry pre { white-space: pre-wrap; line-height: 1.5; color: #c9d1d9; font-family: monospace; background: #000000; padding: 1rem; border-radius: 6px; margin-top: 0.8rem; border: 1px solid #1a1a1a; }
+        
+        .tree-success { color: #3fb950; }
+        .tree-fail { color: #ff7b72; }
+        .tree-naf { color: #79c0ff; }
+        .tree-rule { color: #d29922; }
+        
+        /* Bottom Bar */
+        .bottom-bar { padding: 1rem 2rem; border-top: 1px solid #1a1a1a; background: #050505; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .controls { display: flex; gap: 1rem; }
+        .controls button { background: #111; color: #c9d1d9; border: 1px solid #30363d; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-family: sans-serif; font-weight: bold; transition: 0.2s; font-size: 0.85rem; }
+        .controls button:hover { background: #21262d; color: #fff; border-color: #8b949e; }
+        .controls button.primary { background: #58a6ff; color: #000; border-color: #58a6ff; }
+        .controls button.primary:hover { background: #79c0ff; box-shadow: 0 0 10px rgba(88,166,255,0.3); }
+        
+        .stats { display: flex; gap: 2.5rem; font-size: 0.85rem; font-family: sans-serif; }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-item span { color: #8b949e; text-transform: uppercase; font-size: 0.7rem; font-weight: bold; letter-spacing: 1px; }
+        .stat-item strong { color: #fff; font-size: 1.2rem; font-family: monospace; }
+        
+        /* Animations */
+        @keyframes pulse-yellow { 0% { box-shadow: inset 0 0 0 0 rgba(210, 153, 34, 0.4); border-color: rgba(210,153,34,0.8); } 50% { box-shadow: inset 0 0 0 10px rgba(210, 153, 34, 0); border-color: rgba(210,153,34,0.2); } 100% { box-shadow: inset 0 0 0 0 rgba(210, 153, 34, 0); border-color: rgba(210,153,34,0.8); } }
+        @keyframes flash-red { 0%, 100% { background: #0a0a0a; } 50% { background: rgba(248,81,73,0.3); border-color: #f85149; } }
+        @keyframes flash-green { 0%, 100% { background: #0a0a0a; } 50% { background: rgba(46,160,67,0.3); border-color: #2ea043; } }
+        @keyframes slide-in { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(3px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-5px, 0, 0); } 40%, 60% { transform: translate3d(5px, 0, 0); } }
+        
+        /* Slide-out Panel */
+        #rules-modal { position: absolute; right: -500px; top: 0; bottom: 0; width: 450px; background: #050505; border-left: 1px solid #1a1a1a; padding: 2.5rem 2rem; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 3000; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.8); }
+        #rules-modal.open { right: 0; }
+        .close-btn { float: right; cursor: pointer; color: #8b949e; font-size: 1.8rem; border: none; background: transparent; line-height: 1; margin-top: -0.5rem; }
+        .close-btn:hover { color: #fff; }
+        #rules-modal h2 { color: #fff; font-family: sans-serif; margin-bottom: 1.5rem; font-weight: 300; letter-spacing: 1px; }
+        #rules-modal pre { background: #000000; padding: 1.2rem; border-radius: 8px; border: 1px solid #1a1a1a; white-space: pre-wrap; font-size: 0.85rem; line-height: 1.6; color: #a5d6ff; }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #30363d; }
+/* =======================================================
+   MAP MODE OVERRIDES & NEW RENDERINGS
+   ======================================================= */
+.grid-wrapper.map-mode {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.5);
+}
+.grid-wrapper.map-mode .grid-container {
+    background: transparent;
+    z-index: 2;
+}
+.map-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    background: #f2efe9;
+    display: none;
+    pointer-events: none;
+}
+.grid-wrapper.map-mode .map-svg {
+    display: block;
+}
+.grid-wrapper.map-mode .cell {
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.10);
+    color: transparent; /* hides original text */
+}
+
+/* Translucent compliance overlays */
+.grid-wrapper.map-mode .cell.type-SensitiveZone {
+    background: rgba(255,180,60,0.30);
+    border: 1px solid rgba(255,180,60,0.5);
+}
+.grid-wrapper.map-mode .cell.type-NoFlyZone {
+    background: repeating-linear-gradient(45deg, rgba(220,60,60,0.38), rgba(220,60,60,0.38) 10px, rgba(220,60,60,0.1) 10px, rgba(220,60,60,0.1) 20px);
+    border: 1px solid rgba(220,60,60,0.5);
+}
+.grid-wrapper.map-mode .cell.type-BufferZone {
+    background: rgba(255,140,50,0.22);
+    border: 1px dotted rgba(255,140,50,0.6);
+}
+.grid-wrapper.map-mode .cell.type-PrivateProperty {
+    background: rgba(150,90,200,0.25);
+    border: 1px solid rgba(150,90,200,0.5);
+}
+
+.cell-content { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; padding: 14px 4px 4px 4px; z-index: 8; }
+.grid-wrapper.map-mode .cell-content {
+    display: flex;
+}
+.cell-zid { position: absolute; top: 2px; left: 2px; font-size: clamp(6px, 0.7vw, 8px); opacity: 0.45; pointer-events: none; color: #5c5852; font-weight: bold; z-index: 8; }
+.cell-name { font-size: clamp(7px, 0.95vw, 11px); line-height: 1.15; letter-spacing: 0; color: #5c5852; text-align: center; font-weight: bold; text-shadow: 0 0 3px #f2efe9, 0 0 2px #f2efe9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; z-index: 8; }
+.cell-icon { font-size: clamp(12px, 1.2vw, 16px); text-align: center; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2)); margin-bottom: 2px; z-index: 8; }
+
+.cell-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.grid-wrapper.map-mode .cell:hover .cell-tooltip {
+    display: block;
+}
+
+/* Denied flash override */
+.grid-wrapper.map-mode .cell.denied::before { text-shadow: 0 0 4px #fff, 0 0 10px #fff; color: #cc0000; z-index: 10; }
+
+/* Drone Override */
+.grid-wrapper.map-mode .drone-marker {
+    background: #58a6ff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border: 2px solid #fff;
+}
+.grid-wrapper.map-mode .drone-marker::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border: 2px dashed rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+
+.map-legend {
+    display: none;
+    width: 100%; max-width: min(92%, 820px); margin: 15px auto 0 auto;
+    justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap;
+    background: #0a0a0a; border: 1px solid #1a1a1a; padding: 0.8rem 1rem;
+    border-radius: 8px; font-family: sans-serif; font-size: 0.8rem;
+}
+.grid-wrapper.map-mode + .map-legend {
+    display: flex;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; color: #c9d1d9; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.swatch.no-fly { background: rgba(220,60,60,0.38); border: 1px solid rgba(220,60,60,0.5); }
+.swatch.buffer { background: rgba(255,140,50,0.22); border: 1px dotted rgba(255,140,50,0.6); }
+.swatch.sensitive { background: rgba(255,180,60,0.30); border: 1px solid rgba(255,180,60,0.5); }
+.swatch.private { background: rgba(150,90,200,0.25); border: 1px solid rgba(150,90,200,0.5); }
+.swatch.auth { border: 1px solid #2ea043; box-shadow: inset 0 0 10px rgba(46,160,67,0.1); }
+.swatch.drone-icon { border-radius: 50%; background: #58a6ff; border: 2px solid #fff; box-shadow: 0 0 5px rgba(0,0,0,0.5); position: relative; }
+.swatch.drone-icon::after { content:''; position: absolute; top:-3px; left:-3px; right:-3px; bottom:-3px; border: 1px dashed rgba(255,255,255,0.8); border-radius: 50%; }
+
+</style>
 </head>
 <body>
 
@@ -117,7 +403,7 @@
         
         <div class="main-content">
             <div class="left-panel">
-                <div class="grid-wrapper" id="grid-wrapper">
+                <div class="grid-wrapper map-mode" id="grid-wrapper">
                     <div class="grid-container" id="grid">
                         <!-- Cells generated by JS -->
                     </div>
@@ -156,6 +442,7 @@
                     <option value="1" selected>Speed: 1x</option>
                     <option value="2">Speed: 2x</option>
                 </select>
+                <button id="btn-map-toggle">Map / Plain</button>
                 <button id="export-btn" class="primary">Export Log</button>
             </div>
         </div>
@@ -168,7 +455,812 @@
         <pre id="rules-content"></pre>
     </div>
 
-    <script src="coworker_files/engine.js"></script>
-    <script src="coworker_files/app.js"></script>
+    <script>
+// =====================================================================
+        // SECTION 1: FOL INFERENCE ENGINE
+        // =====================================================================
+        const Engine = (() => {
+            function isVar(x) { return typeof x === 'string' && x.startsWith('?'); }
+            function isConst(x) { return typeof x === 'string' && !x.startsWith('?'); }
+            
+            function unify(x, y, theta) {
+                if (theta === null) return null;
+                if (x === y) return theta;
+                if (isVar(x)) return unifyVar(x, y, theta);
+                if (isVar(y)) return unifyVar(y, x, theta);
+                if (Array.isArray(x) && Array.isArray(y)) {
+                    if (x.length !== y.length) return null;
+                    if (x.length === 0) return theta;
+                    return unify(x.slice(1), y.slice(1), unify(x[0], y[0], theta));
+                }
+                if (typeof x === 'object' && typeof y === 'object' && x !== null && y !== null) {
+                    if (x.pred !== y.pred || x.neg !== y.neg || x.args.length !== y.args.length) return null;
+                    return unify(x.args, y.args, theta);
+                }
+                return null;
+            }
+            
+            function unifyVar(v, x, theta) {
+                if (v in theta) return unify(theta[v], x, theta);
+                if (isVar(x) && x in theta) return unify(v, theta[x], theta);
+                if (occursCheck(v, x, theta)) return null;
+                let newTheta = Object.assign({}, theta);
+                newTheta[v] = x;
+                return newTheta;
+            }
+            
+            function occursCheck(v, x, theta) {
+                if (v === x) return true;
+                if (isVar(x) && x in theta) return occursCheck(v, theta[x], theta);
+                if (Array.isArray(x)) return x.some(el => occursCheck(v, el, theta));
+                if (typeof x === 'object' && x !== null && x.args) return occursCheck(v, x.args, theta);
+                return false;
+            }
+            
+            function substituteTerm(term, theta) {
+                if (isVar(term)) {
+                    let val = term;
+                    while (isVar(val) && val in theta) {
+                        val = theta[val];
+                    }
+                    return val;
+                }
+                return term;
+            }
+            
+            function substitute(literal, theta) {
+                return {
+                    pred: literal.pred,
+                    args: literal.args.map(a => substituteTerm(a, theta)),
+                    neg: literal.neg
+                };
+            }
+            
+            function standardizeApart(rule, counter) {
+                let suffix = '_' + counter;
+                function rename(term) {
+                    if (isVar(term)) return term + suffix;
+                    return term;
+                }
+                function renameLiteral(lit) {
+                    return { pred: lit.pred, args: lit.args.map(rename), neg: lit.neg };
+                }
+                return {
+                    premises: rule.premises.map(renameLiteral),
+                    conclusion: renameLiteral(rule.conclusion)
+                };
+            }
+
+            function formatLiteral(lit) {
+                return (lit.neg ? '¬' : '') + lit.pred + '(' + lit.args.join(',') + ')';
+            }
+            function formatRule(rule) {
+                return rule.premises.map(formatLiteral).join(' ∧ ') + ' ⟹ ' + formatLiteral(rule.conclusion);
+            }
+
+            function forwardChain(kb) {
+                let derivations = [];
+                let added = true;
+                let iteration = 0;
+                
+                while (added) {
+                    added = false;
+                    iteration++;
+                    for (let rule of kb.rules) {
+                        if (rule.premises.some(p => p.neg)) continue;
+                        
+                        let substitutions = matchPremises(rule.premises, kb, [{}]);
+                        for (let theta of substitutions) {
+                            let concl = substitute(rule.conclusion, theta);
+                            let factStr = formatLiteral(concl);
+                            
+                            if (!kb.facts.has(factStr) && concl.pred !== 'FlyOver') {
+                                kb.facts.add(factStr);
+                                kb.factObjs.push(concl);
+                                
+                                let suppFacts = rule.premises.map(p => formatLiteral(substitute(p, theta)));
+                                derivations.push({
+                                    newFact: concl,
+                                    newFactStr: factStr,
+                                    rule: formatRule(rule),
+                                    bindings: theta,
+                                    supportingFacts: suppFacts,
+                                    iteration: iteration
+                                });
+                                added = true;
+                            }
+                        }
+                    }
+                }
+                return derivations;
+            }
+            
+            function matchPremises(premises, kb, thetas) {
+                if (premises.length === 0) return thetas;
+                let first = premises[0];
+                let rest = premises.slice(1);
+                let newThetas = [];
+                
+                for (let theta of thetas) {
+                    let p_sub = substitute(first, theta);
+                    for (let fact of kb.factObjs) {
+                        if (fact.neg) continue;
+                        let theta_new = unify(p_sub, fact, theta);
+                        if (theta_new !== null) {
+                            newThetas.push(theta_new);
+                        }
+                    }
+                }
+                
+                if (newThetas.length > 0) {
+                    return matchPremises(rest, kb, newThetas);
+                }
+                return [];
+            }
+            
+            let bcCounter = 0;
+            function backwardChain(kb, goal, theta, depth) {
+                bcCounter++;
+                if (depth > 15) return { success: false, bindings: null, tree: { goal, status: 'fail', reason: 'depth limit', children: [] } };
+                
+                let goal_sub = substitute(goal, theta);
+                
+                for (let fact of kb.factObjs) {
+                    if (fact.pred === goal_sub.pred && fact.neg === goal_sub.neg) {
+                        let theta_new = unify(goal_sub, fact, theta);
+                        if (theta_new !== null) {
+                            return { success: true, bindings: theta_new, tree: { goal: goal_sub, status: 'success', rule: 'Fact', children: [] } };
+                        }
+                    }
+                }
+                
+                let failedChildren = [];
+                for (let rule of kb.rules) {
+                    let stdRule = standardizeApart(rule, bcCounter);
+                    let theta_new = unify(goal_sub, stdRule.conclusion, theta);
+                    if (theta_new !== null) {
+                        let ruleSuccess = true;
+                        let currentTheta = theta_new;
+                        let children = [];
+                        for (let p of stdRule.premises) {
+                            let res = backwardChain(kb, p, currentTheta, depth + 1);
+                            children.push(res.tree);
+                            if (res.success) {
+                                currentTheta = res.bindings;
+                            } else {
+                                ruleSuccess = false;
+                                break;
+                            }
+                        }
+                        if (ruleSuccess) {
+                            return { success: true, bindings: currentTheta, tree: { goal: goal_sub, status: 'success', rule: formatRule(rule), children } };
+                        } else {
+                            failedChildren.push({ goal: goal_sub, status: 'fail', rule: formatRule(rule), children });
+                        }
+                    }
+                }
+                
+                if (goal_sub.neg) {
+                    let pos_goal = { pred: goal_sub.pred, args: goal_sub.args, neg: false };
+                    let pos_res = backwardChain(kb, pos_goal, theta, depth + 1);
+                    if (!pos_res.success) {
+                        return { success: true, bindings: theta, tree: { goal: goal_sub, status: 'success', naf: true, rule: 'NAF', children: [pos_res.tree] } };
+                    } else {
+                        return { success: false, bindings: null, tree: { goal: goal_sub, status: 'fail', naf: true, rule: 'NAF', children: [pos_res.tree] } };
+                    }
+                }
+                
+                return { success: false, bindings: null, tree: { goal: goal_sub, status: 'fail', children: failedChildren } };
+            }
+
+            function formatProofTree(tree, indent = '', isLast = true) {
+                let prefix = indent + (isLast ? '└─ ' : '├─ ');
+                let statusMarker = tree.status === 'success' ? '✓' : '✗';
+                let statusClass = tree.status === 'success' ? 'tree-success' : 'tree-fail';
+                if (tree.naf) statusClass = 'tree-naf';
+                
+                let nodeStr = `<span class="${statusClass}">${prefix}${statusMarker} ${formatLiteral(tree.goal)}</span>`;
+                if (tree.rule && tree.rule !== 'Fact' && tree.rule !== 'NAF') {
+                    nodeStr += ` <span class="tree-rule">[${tree.rule}]</span>`;
+                } else if (tree.rule) {
+                     nodeStr += ` <span style="color:#8b949e">[${tree.rule}]</span>`;
+                }
+                
+                let res = nodeStr + '\n';
+                
+                if (tree.children && tree.children.length > 0) {
+                    let childIndent = indent + (isLast ? '   ' : '│  ');
+                    for (let i = 0; i < tree.children.length; i++) {
+                        res += formatProofTree(tree.children[i], childIndent, i === tree.children.length - 1);
+                    }
+                }
+                return res;
+            }
+
+            return { unify, substitute, standardizeApart, forwardChain, backwardChain, formatLiteral, formatProofTree, formatRule, get bcCounter() { return bcCounter; }, set bcCounter(v) { bcCounter = v; } };
+        })();
+
+        // =====================================================================
+        // SECTION 2: KNOWLEDGE BASE / WORLD
+        // =====================================================================
+        function parseLiteral(str) {
+            let neg = str.startsWith('¬');
+            if (neg) str = str.substring(1);
+            let paren = str.indexOf('(');
+            let pred = str.substring(0, paren);
+            let argsStr = str.substring(paren + 1, str.length - 1);
+            let args = argsStr.split(',').map(s => s.trim());
+            return { pred, args, neg };
+        }
+
+        function parseRule(str) {
+            let [premStr, conclStr] = str.split('⟹').map(s => s.trim());
+            let premises = premStr.split('∧').map(s => parseLiteral(s.trim()));
+            let conclusion = parseLiteral(conclStr);
+            return { premises, conclusion };
+        }
+
+        let kb = { facts: new Set(), factObjs: [], rules: [] };
+
+        function addFact(str) {
+            kb.facts.add(str);
+            kb.factObjs.push(parseLiteral(str));
+        }
+
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                addFact(`Zone(Z${r}${c})`);
+                if (r > 0) addFact(`Adjacent(Z${r}${c},Z${r-1}${c})`);
+                if (r < 7) addFact(`Adjacent(Z${r}${c},Z${r+1}${c})`);
+                if (c > 0) addFact(`Adjacent(Z${r}${c},Z${r}${c-1})`);
+                if (c < 7) addFact(`Adjacent(Z${r}${c},Z${r}${c+1})`);
+            }
+        }
+
+        addFact('Airport(Z53)');
+        addFact('Hospital(Z25)');
+        addFact('School(Z42)');
+        addFact('PrivateProperty(Z34)');
+        addFact('Military(Z35)'); 
+        addFact('Military(Z33)'); 
+
+        addFact('Drone(d1)');
+        addFact('Permit(d1,Z34)');
+        addFact('EmergencyDelivery(d1)');
+        addFact('Certified(d1)');
+
+        const rawRules = [
+            "Hospital(?x) ⟹ SensitiveZone(?x)",
+            "School(?x) ⟹ SensitiveZone(?x)",
+            "Military(?x) ⟹ NoFlyZone(?x)",
+            "Airport(?x) ⟹ NoFlyZone(?x)",
+            "SensitiveZone(?x) ⟹ Restricted(?x)",
+            "NoFlyZone(?x) ⟹ Restricted(?x)",
+            "Adjacent(?x,?y) ∧ NoFlyZone(?y) ⟹ BufferZone(?x)",
+            "BufferZone(?x) ⟹ Restricted(?x)",
+            "PrivateProperty(?x) ⟹ Restricted(?x)",
+            "Restricted(?x) ∧ Permit(?d,?x) ⟹ Authorized(?d,?x)",
+            "Hospital(?x) ∧ EmergencyDelivery(?d) ∧ Certified(?d) ⟹ Authorized(?d,?x)",
+            "¬Restricted(?x) ⟹ FlyOver(?d,?x)",
+            "Authorized(?d,?x) ⟹ FlyOver(?d,?x)",
+            "Restricted(?x) ∧ ¬Authorized(?d,?x) ⟹ ¬FlyOver(?d,?x)"
+        ];
+        rawRules.forEach(r => kb.rules.push(parseRule(r)));
+        document.getElementById('rules-content').innerText = rawRules.join('\n\n');
+// =====================================================================
+        // SECTION 3: DRONE AGENT
+        // =====================================================================
+        class DroneAgent {
+            constructor(start, goal) {
+                this.pos = start;
+                this.goal = goal;
+                this.path = [];
+                this.blocked = new Set();
+                this.tick = 0;
+                this.status = 'BOOTSTRAP';
+                this.stats = { queried: 0, denied: 0, reroutes: 0, rulesFired: 0, steps: 0 };
+            }
+            
+            planPath() {
+                let q = [[this.pos]];
+                let visited = new Set([this.pos]);
+                while(q.length > 0) {
+                    let p = q.shift();
+                    let curr = p[p.length - 1];
+                    if (curr === this.goal) {
+                        this.path = p.slice(1);
+                        return true;
+                    }
+                    let r = parseInt(curr[1]), c = parseInt(curr[2]);
+                    let neighbors = [];
+                    if (c>0) neighbors.push(`Z${r}${c-1}`);
+                    if (c<7) neighbors.push(`Z${r}${c+1}`);
+                    if (r>0) neighbors.push(`Z${r-1}${c}`);
+                    if (r<7) neighbors.push(`Z${r+1}${c}`);
+                    
+                    for (let n of neighbors) {
+                        if (!visited.has(n) && !this.blocked.has(n)) {
+                            visited.add(n);
+                            q.push([...p, n]);
+                        }
+                    }
+                }
+                return false;
+            }
+            
+            step() {
+                this.tick++;
+                if (this.pos === this.goal) {
+                    this.status = 'ARRIVED';
+                    return { type: 'ARRIVED' };
+                }
+                
+                if (this.path.length === 0) {
+                    let isInitial = this.tick === 1;
+                    let found = this.planPath();
+                    if (!found) {
+                        this.status = 'FAILED';
+                        return { type: 'FAILED', reason: 'No path found' };
+                    }
+                    if (!isInitial) this.stats.reroutes++;
+                }
+                
+                let nextCell = this.path[0];
+                
+                if (this.status !== 'QUERYING') {
+                    this.status = 'QUERYING';
+                    return { type: 'QUERYING', cell: nextCell };
+                }
+                
+                this.stats.queried++;
+                Engine.bcCounter = 0;
+                let goalLiteral = parseLiteral(`FlyOver(d1,${nextCell})`);
+                let res = Engine.backwardChain(kb, goalLiteral, {}, 0);
+                this.stats.rulesFired += Engine.bcCounter;
+                
+                if (res.success) {
+                    this.status = 'MOVING';
+                    this.pos = nextCell;
+                    this.path.shift();
+                    this.stats.steps++;
+                    return { type: 'APPROVED', cell: nextCell, tree: res.tree };
+                } else {
+                    this.stats.denied++;
+                    let denyLiteral = parseLiteral(`¬FlyOver(d1,${nextCell})`);
+                    Engine.bcCounter = 0;
+                    let denyRes = Engine.backwardChain(kb, denyLiteral, {}, 0);
+                    this.stats.rulesFired += Engine.bcCounter;
+                    
+                    this.blocked.add(nextCell);
+                    this.path = [];
+                    this.status = 'REROUTING';
+                    return { type: 'DENIED', cell: nextCell, tree: denyRes.success ? denyRes.tree : res.tree };
+                }
+            }
+        }
+
+        // =====================================================================
+        // SECTION 4: RENDERER & SECTION 5: MAIN LOOP
+        // =====================================================================
+        let agent = new DroneAgent('Z73', 'Z03');
+        let isPlaying = false;
+        let speed = 1;
+        let loopTimer = null;
+        let hasBootstrapped = false;
+
+const ZONE_NAMES = [
+    ["Doddaballapur", "Rajanukunte", "Bettahalasur", "Chikkajala", "Bagalur Cross", "Devanahalli", "KIA Airport", "Budigere"],
+    ["Hesaraghatta", "Madanayaka", "Chikkabana", "Yelahanka AFS", "Jakkur North", "Bagalur", "Devanahalli Rd", "Sulibele"],
+    ["Tavarekere", "Nelamangala", "Vidyaranya", "Yelahanka", "Jakkur", "Kannuru", "Hennur", "Bidarahalli"],
+    ["Machohalli", "Peenya", "Yeshwanthpur", "Hebbal", "Nagawara", "Horamavu", "KR Puram N", "Medahalli"],
+    ["Sunkadakatte", "Nandini", "Malleshwaram", "Shivajinagar", "Indiranagar", "KR Puram", "Hoodi", "Whitefield"],
+    ["Kengeri N", "Nagarbhavi", "Vijayanagar", "Basavanagudi", "Old Airport Rd", "HAL Airport", "Marathahalli", "Varthur"],
+    ["Kengeri", "RR Nagar", "Banashankari", "JP Nagar", "BTM Layout", "HSR Layout", "Bellandur", "Kadubeesana"],
+    ["Kumbalgodu", "Thalaghatta", "Kanakapura", "Konanakunte", "Hulimavu", "Electronic City", "Chandapura", "Sarjapur"]
+];
+
+function cellToLatLng(row, col) {
+    const latStart = 13.22, latEnd = 12.83;
+    const lngStart = 77.45, lngEnd = 77.78;
+    const lat = latStart + (latEnd - latStart) * (row / 7);
+    const lng = lngStart + (lngEnd - lngStart) * (col / 7);
+    return `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+}
+
+function pseudoHash(r, c, i) {
+    let h = Math.imul(r ^ (c << 5) ^ i, 2654435761);
+    return (h ^ (h >>> 16)) >>> 0;
+}
+
+// Generate the SVG Map
+let svgHTML = '<svg class="map-svg" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">';
+// Base Land is CSS background. Add minor roads:
+for (let r=0; r<8; r++) {
+    for (let c=0; c<8; c++) {
+        let xOff = c*100; let yOff = r*100;
+        let numLines = 1 + (pseudoHash(r,c,0) % 2); // Reduced density
+        if (r>=3 && r<=6 && c>=2 && c<=6) numLines += 1; // Less extra density
+        for (let i=0; i<numLines; i++) {
+            let x1 = xOff + (pseudoHash(r,c,i*4+1) % 100);
+            let y1 = yOff + (pseudoHash(r,c,i*4+2) % 100);
+            let x2 = xOff + (pseudoHash(r,c,i*4+3) % 100);
+            let y2 = yOff + (pseudoHash(r,c,i*4+4) % 100);
+            // Minor roads: 1.2px opacity 0.55
+            svgHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffffff" stroke-width="1.2" opacity="0.55" />`;
+        }
+    }
+}
+// Parks
+const parks = [
+    "330,430 380,420 390,480 340,490", // Cubbon
+    "330,530 380,520 390,580 340,590", // Lalbagh
+    "320,720 480,710 490,790 310,790", // Bannerghatta
+    "120,720 180,710 190,780 130,790", // Turahalli
+    "620,20 680,10 690,80 630,90"      // Greenbelt
+];
+parks.forEach(p => svgHTML += `<polygon points="${p}" fill="#c5e6c0" opacity="0.55" />`);
+
+// Water
+const lakes = [
+    "320,320 380,330 390,380 340,390", // Hebbal
+    "420,330 480,310 490,360 430,380", // Nagawara
+    "380,450 420,440 440,480 390,490", // Ulsoor
+    "620,620 690,610 680,680 610,690", // Bellandur
+    "720,530 780,520 790,580 730,590", // Varthur
+    "480,640 520,630 540,680 490,690", // Madiwala
+    "230,430 270,420 280,470 240,480", // Sankey
+    "20,120 80,110 90,160 30,170"      // Hesaraghatta
+];
+lakes.forEach(l => svgHTML += `<polygon points="${l}" fill="#a5d8f3" stroke="#8ecdf0" stroke-width="2" opacity="0.55" />`);
+
+// Major Roads
+// Arterials
+const arterials = [
+    "350,350 350,250 650,50", // NH44 North
+    "450,650 450,750 550,750 650,750", // Hosur Rd
+    "450,450 550,450 650,450 750,450", // Old Airport Rd
+    "350,550 350,650 250,750 150,750", // Kanakapura
+    "250,550 50,650 50,750", // Mysore
+    "350,550 350,650 450,750" // Bannerghatta
+];
+arterials.forEach(r => {
+    svgHTML += `<polyline points="${r}" fill="none" stroke="#c9c4bb" stroke-width="4.5" stroke-linejoin="round" />`;
+    svgHTML += `<polyline points="${r}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" />`;
+});
+
+// ORR
+const orr = "350,350 450,350 550,450 650,550 650,650 450,650 250,650 150,550 150,350 350,350";
+svgHTML += `<polyline points="${orr}" fill="none" stroke="#d9c86a" stroke-width="7" stroke-linejoin="round" />`;
+svgHTML += `<polyline points="${orr}" fill="none" stroke="#fdf0a8" stroke-width="5" stroke-linejoin="round" />`;
+svgHTML += `<polyline points="${orr}" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="1" stroke-dasharray="5,5" />`;
+
+// Labels
+svgHTML += `<text x="635" y="665" fill="#6a9fc0" font-style="italic" font-size="14" font-family="sans-serif" opacity="0.8">Bellandur Lake</text>`;
+svgHTML += `<text x="330" y="365" fill="#6a9fc0" font-style="italic" font-size="14" font-family="sans-serif" opacity="0.8">Hebbal Lake</text>`;
+svgHTML += `<text x="340" y="475" fill="#588550" font-style="italic" font-size="14" font-family="sans-serif" opacity="0.8">Cubbon Park</text>`;
+svgHTML += `<text x="350" y="555" fill="#588550" font-style="italic" font-size="14" font-family="sans-serif" opacity="0.8">Lalbagh</text>`;
+
+svgHTML += `</svg>`;
+
+document.getElementById('grid-wrapper').insertAdjacentHTML('afterbegin', svgHTML);
+
+
+document.getElementById('btn-map-toggle').addEventListener('click', () => {
+    document.getElementById('grid-wrapper').classList.toggle('map-mode');
+});
+
+        
+        const gridWrapper = document.getElementById('grid-wrapper');
+        const gridEl = document.getElementById('grid');
+        const logContainer = document.getElementById('log-container');
+        const explPanel = document.getElementById('simple-explanation');
+        
+        for (let r=0; r<8; r++) {
+            for (let c=0; c<8; c++) {
+                let cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.id = `Z${r}${c}`;
+                cell.innerText = `Z${r}${c}`;
+                
+                let name = ZONE_NAMES[r][c];
+                let coords = cellToLatLng(r, c);
+                
+                let contentHTML = `
+                    <div class="cell-content">
+                        <div class="cell-zid">Z${r}${c}</div>
+                        <div class="cell-icon" id="icon-Z${r}${c}"></div>
+                        <div class="cell-name">${name}</div>
+                        <div class="cell-tooltip">${name} | ${coords}</div>
+                    </div>
+                `;
+                cell.innerHTML += contentHTML;
+                
+                gridEl.appendChild(cell);
+            }
+        }
+
+        kb.factObjs.forEach(f => {
+            if (f.args.length === 1 && f.args[0].startsWith('Z')) {
+                let cell = document.getElementById(f.args[0]);
+                if (cell) {
+                    if (f.pred === 'Hospital' || f.pred === 'School') cell.classList.add('type-SensitiveZone');
+                    if (f.pred === 'Military' || f.pred === 'Airport') cell.classList.add('type-NoFlyZone');
+                    if (f.pred === 'PrivateProperty') cell.classList.add('type-PrivateProperty');
+                    
+                    let iconEl = document.getElementById('icon-' + f.args[0]);
+                    if (iconEl) {
+                        if (f.pred === 'Airport') iconEl.innerText = '✈️';
+                        else if (f.pred === 'Military') iconEl.innerText = '🎖️';
+                        else if (f.pred === 'Hospital') iconEl.innerText = '🏥';
+                        else if (f.pred === 'School') iconEl.innerText = '🏫';
+                        else if (f.pred === 'PrivateProperty') iconEl.innerText = '🏢';
+                    }
+                }
+            }
+        });
+
+        function logEntry(type, title, content, cssClass) {
+            let el = document.createElement('div');
+            el.className = `log-entry ${cssClass}`;
+            let html = `<div class="tick">[${type}]</div><div class="title">${title}</div>`;
+            if (content) html += `<pre>${content}</pre>`;
+            el.innerHTML = html;
+            logContainer.appendChild(el);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function updateSimpleExplanation(evType, cellName) {
+            if (evType === 'BOOTSTRAP') {
+                explPanel.innerHTML = `<strong>Bootstrap Complete:</strong> The drone has mapped the environment. Press Play to begin the mission to Z03.`;
+            } else if (evType === 'QUERYING') {
+                explPanel.innerHTML = `<strong>Thinking:</strong> The drone wants to move to zone ${cellName}. It is asking its internal AI engine if it has the legal right to fly there.`;
+            } else if (evType === 'APPROVED') {
+                explPanel.innerHTML = `<strong>Action:</strong> The flight path to ${cellName} is legal! The drone successfully advances.`;
+            } else if (evType === 'DENIED') {
+                explPanel.innerHTML = `<strong>Warning:</strong> The drone is NOT legally permitted to enter ${cellName}. It is halting and calculating a new safe route around the obstacle.`;
+            } else if (evType === 'ARRIVED') {
+                explPanel.innerHTML = `<strong>Success:</strong> The drone has successfully delivered the package while strictly obeying all aviation laws!`;
+            } else if (evType === 'FAILED') {
+                explPanel.innerHTML = `<strong>Failure:</strong> The drone could not find any completely legal path to the destination.`;
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-queried').innerText = agent.stats.queried;
+            document.getElementById('stat-denied').innerText = agent.stats.denied;
+            document.getElementById('stat-reroutes').innerText = agent.stats.reroutes;
+            document.getElementById('stat-rules').innerText = agent.stats.rulesFired;
+            document.getElementById('stat-steps').innerText = agent.stats.steps;
+            document.getElementById('tick-counter').innerText = agent.tick;
+            document.getElementById('drone-pos').innerText = agent.pos;
+        }
+
+        function updateStatus(st) {
+            let badge = document.getElementById('status-badge');
+            badge.innerText = st;
+            badge.className = 'status-badge status-' + st;
+        }
+
+        function updateOverlayPositions() {
+            let drone = document.getElementById('drone-marker');
+            if (!drone) {
+                drone = document.createElement('div');
+                drone.id = 'drone-marker';
+                drone.className = 'drone-marker';
+                gridWrapper.appendChild(drone);
+            }
+            let dr = parseInt(agent.pos[1]), dc = parseInt(agent.pos[2]);
+            drone.style.top = `calc(${dr * 12.5}% + ${12.5 * 0.25}%)`;
+            drone.style.left = `calc(${dc * 12.5}% + ${12.5 * 0.25}%)`;
+            
+            let goalEl = document.getElementById('goal-marker');
+            if (!goalEl) {
+                goalEl = document.createElement('div');
+                goalEl.id = 'goal-marker';
+                goalEl.className = 'goal-marker';
+                gridWrapper.appendChild(goalEl);
+            }
+            let gr = parseInt(agent.goal[1]), gc = parseInt(agent.goal[2]);
+            goalEl.style.top = `calc(${gr * 12.5}% + ${12.5 * 0.3}%)`;
+            goalEl.style.left = `calc(${gc * 12.5}% + ${12.5 * 0.3}%)`;
+            
+            document.querySelectorAll('.path-dot').forEach(e => e.remove());
+            agent.path.forEach(z => {
+                let dot = document.createElement('div');
+                dot.className = 'path-dot';
+                let pr = parseInt(z[1]), pc = parseInt(z[2]);
+                dot.style.top = `calc(${pr * 12.5}% + ${12.5 * 0.425}%)`;
+                dot.style.left = `calc(${pc * 12.5}% + ${12.5 * 0.425}%)`;
+                gridWrapper.appendChild(dot);
+            });
+        }
+
+        
+        function updateTooltipsWithCompliance() {
+            for (let r=0; r<8; r++) {
+                for (let c=0; c<8; c++) {
+                    let zId = `Z${r}${c}`;
+                    let tooltip = document.querySelector(`#${zId} .cell-tooltip`);
+                    if (!tooltip) continue;
+                    
+                    let statusText = '';
+                    let isRestricted = kb.facts.has(`Restricted(${zId})`);
+                    let isAuth = kb.facts.has(`Authorized(d1,${zId})`);
+                    
+                    if (isRestricted && !isAuth) {
+                        statusText = '<br><span style="color:#ff7b72;">DENIED:</span> ';
+                        if (kb.facts.has(`NoFlyZone(${zId})`)) statusText += 'Critical No-Fly Zone (Military/Airport).';
+                        else if (kb.facts.has(`BufferZone(${zId})`)) statusText += 'Safety Buffer adjacent to No-Fly Zone.';
+                        else if (kb.facts.has(`SensitiveZone(${zId})`)) statusText += 'Sensitive Zone (Hospital/School) - Permit Required.';
+                        else if (kb.facts.has(`PrivateProperty(${zId})`)) statusText += 'Private Property - Permit Required.';
+                        else statusText += 'Restricted Airspace.';
+                    } else if (isRestricted && isAuth) {
+                        statusText = '<br><span style="color:#3fb950;">AUTHORIZED:</span> Has valid permit for this restricted zone.';
+                    } else {
+                        statusText = '<br><span style="color:#79c0ff;">PERMITTED:</span> Unrestricted public airspace.';
+                    }
+                    tooltip.innerHTML += statusText;
+                }
+            }
+        }
+
+        function startBootstrap() {
+            if (hasBootstrapped) return;
+            hasBootstrapped = true;
+            let derivations = Engine.forwardChain(kb);
+            let i = 0;
+            
+            function stepFC() {
+                if (i < derivations.length) {
+                    let d = derivations[i];
+                    logEntry('BOOTSTRAP', `Derived: ${d.newFactStr}`, `Rule: ${d.rule}\nBindings: ${JSON.stringify(d.bindings)}\nFrom: ${d.supportingFacts.join(', ')}`, 'entry-bootstrap');
+                    
+                    let match = d.newFactStr.match(/(SensitiveZone|NoFlyZone|BufferZone|PrivateProperty|Restricted|Authorized)\(.*(Z\d\d)\)/);
+                    if (match) {
+                        let type = match[1], z = match[2];
+                        let cell = document.getElementById(z);
+                        if (cell) {
+                            if (type === 'Authorized') cell.classList.add('authorized');
+                            else if (type !== 'Restricted') cell.classList.add(`type-${type}`);
+                        }
+                    }
+                    i++;
+                    setTimeout(stepFC, 20); // Faster bootstrap for better UX
+                } else {
+                    logEntry('SYSTEM', 'Bootstrap complete.', 'Agent ready for mission.', 'entry-bootstrap');
+                    agent.status = 'READY';
+                    updateStatus('READY');
+                    updateOverlayPositions();
+                    updateSimpleExplanation('BOOTSTRAP');
+                    updateTooltipsWithCompliance();
+                }
+            }
+            stepFC();
+        }
+
+        function agentStep() {
+            if (agent.status === 'ARRIVED' || agent.status === 'FAILED') {
+                isPlaying = false;
+                document.getElementById('btn-play').style.display = 'block';
+                document.getElementById('btn-pause').style.display = 'none';
+                return;
+            }
+            
+            let ev = agent.step();
+            updateStats();
+            updateStatus(agent.status);
+            updateOverlayPositions();
+            
+            if (ev.type === 'QUERYING') {
+                document.getElementById(ev.cell).classList.add('querying');
+                logEntry('QUERY', `Tick ${agent.tick}: Requesting access to ${ev.cell}...`, null, 'entry-query');
+                updateSimpleExplanation('QUERYING', ev.cell);
+                if (isPlaying) loopTimer = setTimeout(agentStep, 1200 / speed);
+            } else if (ev.type === 'APPROVED') {
+                document.getElementById(ev.cell).classList.remove('querying');
+                document.getElementById(ev.cell).classList.add('approved');
+                setTimeout(() => document.getElementById(ev.cell).classList.remove('approved'), 500);
+                
+                let treeStr = Engine.formatProofTree(ev.tree);
+                logEntry('APPROVED', `Tick ${agent.tick}: Access granted to ${ev.cell}`, treeStr, 'entry-approved');
+                updateSimpleExplanation('APPROVED', ev.cell);
+                if (isPlaying) loopTimer = setTimeout(agentStep, 600 / speed);
+            } else if (ev.type === 'DENIED') {
+                document.getElementById(ev.cell).classList.remove('querying');
+                document.getElementById(ev.cell).classList.add('denied');
+                gridEl.classList.add('grid-shake');
+                setTimeout(() => gridEl.classList.remove('grid-shake'), 400);
+                
+                let treeStr = Engine.formatProofTree(ev.tree);
+                logEntry('DENIED', `Tick ${agent.tick}: Access denied to ${ev.cell}. Rerouting...`, treeStr, 'entry-denied');
+                updateSimpleExplanation('DENIED', ev.cell);
+                if (isPlaying) loopTimer = setTimeout(agentStep, 1200 / speed);
+            } else if (ev.type === 'ARRIVED') {
+                logEntry('ARRIVED', `Mission complete at ${agent.pos}.`, `Total Steps: ${agent.stats.steps}\nReroutes: ${agent.stats.reroutes}\nRules Fired: ${agent.stats.rulesFired}`, 'entry-approved');
+                updateSimpleExplanation('ARRIVED', agent.pos);
+            } else if (ev.type === 'FAILED') {
+                logEntry('FAILED', `Mission failed.`, ev.reason, 'entry-denied');
+                updateSimpleExplanation('FAILED');
+            }
+        }
+
+        // Routing & UI Interactions
+        document.getElementById('start-btn').addEventListener('click', () => {
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('active');
+            
+            // Allow layout render before starting bootstrap
+            setTimeout(() => startBootstrap(), 100);
+        });
+        
+        document.getElementById('return-home-btn').addEventListener('click', () => {
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('home-view').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-play').addEventListener('click', () => {
+            if (agent.status === 'READY') agent.status = 'PLANNING';
+            if (agent.status === 'ARRIVED' || agent.status === 'FAILED') return;
+            isPlaying = true;
+            document.getElementById('btn-play').style.display = 'none';
+            document.getElementById('btn-pause').style.display = 'block';
+            agentStep();
+        });
+
+        document.getElementById('btn-pause').addEventListener('click', () => {
+            isPlaying = false;
+            clearTimeout(loopTimer);
+            document.getElementById('btn-play').style.display = 'block';
+            document.getElementById('btn-pause').style.display = 'none';
+        });
+
+        document.getElementById('btn-step').addEventListener('click', () => {
+            if (agent.status === 'READY') agent.status = 'PLANNING';
+            isPlaying = false;
+            clearTimeout(loopTimer);
+            document.getElementById('btn-play').style.display = 'block';
+            document.getElementById('btn-pause').style.display = 'none';
+            agentStep();
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            // Because it's a SPA now, we just reload the whole frame to reset the logic engine cleanly
+            location.reload();
+        });
+
+        document.getElementById('speed-select').addEventListener('change', (e) => {
+            speed = parseFloat(e.target.value);
+        });
+
+        document.getElementById('export-btn').addEventListener('click', () => {
+            let text = logContainer.innerText;
+            let blob = new Blob([text], {type: 'text/plain'});
+            let a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'decision_log.txt';
+            a.click();
+        });
+
+        document.getElementById('rules-btn').addEventListener('click', () => {
+            document.getElementById('rules-modal').classList.add('open');
+        });
+        document.getElementById('close-rules').addEventListener('click', () => {
+            document.getElementById('rules-modal').classList.remove('open');
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('dashboard').classList.contains('active')) {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    if (isPlaying) document.getElementById('btn-pause').click();
+                    else document.getElementById('btn-play').click();
+                } else if (e.code === 'KeyS') {
+                    document.getElementById('btn-step').click();
+                } else if (e.code === 'KeyR') {
+                    document.getElementById('btn-restart').click();
+                }
+            }
+        });
+</script>
 </body>
 </html>
